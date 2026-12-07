@@ -96,3 +96,23 @@ def test_tennis_game_score_object_gives_advantage():
     for _ in range(3):
         game.won_point("Venus")
     assert game.score() == "Advantage Serena"
+
+
+# Refactoring 3 — tests for the scoring-rule classes (Member 6, Fatima Akbar).
+from tennis_refactoring.tennis_scorer import (
+    EndgameRule,
+    EqualScoreRule,
+    InPlayRule,
+    Score,
+)
+
+
+def test_equal_score_rule_applies_only_to_equal_points():
+    assert EqualScoreRule().applies_to(Score(3, 3, "Serena", "Venus")) is True
+    assert EqualScoreRule().applies_to(Score(3, 2, "Serena", "Venus")) is False
+
+
+def test_endgame_rule_scores_advantage_and_win():
+    assert EndgameRule().score(Score(4, 3, "Serena", "Venus")) == "Advantage Serena"
+    assert EndgameRule().score(Score(3, 5, "Serena", "Venus")) == "Win for Venus"
+    assert InPlayRule().score(Score(2, 1, "Serena", "Venus")) == "Thirty-Fifteen"
