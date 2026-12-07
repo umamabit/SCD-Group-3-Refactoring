@@ -116,3 +116,14 @@ def test_endgame_rule_scores_advantage_and_win():
     assert EndgameRule().score(Score(4, 3, "Serena", "Venus")) == "Advantage Serena"
     assert EndgameRule().score(Score(3, 5, "Serena", "Venus")) == "Win for Venus"
     assert InPlayRule().score(Score(2, 1, "Serena", "Venus")) == "Thirty-Fifteen"
+
+
+# Refactoring 4 — test for the PointNames helper (Member 6, Fatima Akbar).
+from tennis_refactoring.tennis_scorer import PointNames
+
+
+def test_point_names_gives_the_right_word_for_each_count():
+    assert PointNames.name(0) == "Love"
+    assert PointNames.name(1) == "Fifteen"
+    assert PointNames.name(2) == "Thirty"
+    assert PointNames.name(3) == "Forty"

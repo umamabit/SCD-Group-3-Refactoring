@@ -1,8 +1,8 @@
 # Clean tennis scorer — characterization-equivalent to the legacy getScore
 # function from the kata brief. Three named branches (equal / endgame /
 # in-play) replace the original's nested if/else over raw point counts;
-# POINT_NAMES lifts the magic ["Love","Fifteen","Thirty","Forty"] array
-# into a named module-level tuple. See ../../SCENARIOS.md for the contract.
+# PointNames.name() turns a point count into its word ("Love", "Fifteen",
+# "Thirty", "Forty"). See ../../SCENARIOS.md for the contract.
 from dataclasses import dataclass
 
 # The first point count at which the game enters the endgame —
@@ -14,7 +14,15 @@ ENDGAME_THRESHOLD = 4
 # rather than "<Point>-All". Legacy: `p1Score >= 3` when p1Score == p2Score.
 DEUCE_THRESHOLD = 3
 
-POINT_NAMES = ("Love", "Fifteen", "Thirty", "Forty")
+# Refactoring 4 — Extract point-name lookup (Member 6, Fatima Akbar).
+# The point-name lookup used to be a bare tuple indexed in several places.
+# It now lives in exactly one place: PointNames.name().
+class PointNames:
+    NAMES = ("Love", "Fifteen", "Thirty", "Forty")
+
+    @staticmethod
+    def name(points: int) -> str:
+        return PointNames.NAMES[points]
 
 
 # Refactoring 2 — Introduce Parameter Object (Member 5, Aqsa Asif).
@@ -28,10 +36,6 @@ class Score:
     player2_points: int
     player1_name: str
     player2_name: str
-
-
-def _point_name(points: int) -> str:
-    return POINT_NAMES[points]
 
 
 def get_score(p1_score: int, p2_score: int, p1_name: str, p2_name: str) -> str:
@@ -60,7 +64,7 @@ class EqualScoreRule(ScoringRule):
     def score(self, score: Score) -> str:
         if score.player1_points >= DEUCE_THRESHOLD:
             return "Deuce"
-        return f"{_point_name(score.player1_points)}-All"
+        return f"{PointNames.name(score.player1_points)}-All"
 
 
 class EndgameRule(ScoringRule):
@@ -86,7 +90,7 @@ class InPlayRule(ScoringRule):
         return True
 
     def score(self, score: Score) -> str:
-        return f"{_point_name(score.player1_points)}-{_point_name(score.player2_points)}"
+        return f"{PointNames.name(score.player1_points)}-{PointNames.name(score.player2_points)}"
 
 
 SCORING_RULES = (EqualScoreRule(), EndgameRule(), InPlayRule())
