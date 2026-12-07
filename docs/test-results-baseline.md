@@ -41,3 +41,15 @@ Each test covers one of the 16 scenarios in `tennis-refactoring/SCENARIOS.md`.
 No test was added or changed: these are the characterization tests that
 already existed in the fork. They lock in the current behaviour, so every
 refactoring that follows must keep all 16 passing.
+
+## Rule for every refactoring after this one
+
+After each refactoring (R1, R2, R3, R4), run the same command again:
+
+```bash
+.venv/bin/pytest tests/ -q
+```
+
+It must still say `16 passed`. If any test fails, the refactoring is wrong
+and must be fixed before its PR is merged. The result of each run is written
+in that refactoring's PR description.
