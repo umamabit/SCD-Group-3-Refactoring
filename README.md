@@ -64,5 +64,25 @@ after every refactoring.
 | 8 | justhuraira | SWEN241102035 | justhuraira | Report Lead |
 
 ## Changelog
-### v1.0.0 - [7 dec]
-- Initial release after refactoring. See GitHub Release for details.
+
+### v1.0.0 — 7 Dec 2026
+
+First release. Tennis scoring refactored from one free function into an
+object-oriented design, with the same behaviour throughout.
+
+- **R1 — Extract Class (Aqsa Asif):** added `TennisGame` with `won_point()`
+  and `score()`. It owns the two players' points and names.
+- **R2 — Introduce Parameter Object (Aqsa Asif):** added a `Score` object
+  carrying both players' points and names. The scoring helpers take one
+  `Score` instead of 4 loose values; `get_score` keeps its old form as a
+  thin wrapper.
+- **R3 — Replace Conditional with Polymorphism (Fatima Akbar):** the three
+  scoring rules are now classes — `EqualScoreRule`, `EndgameRule`,
+  `InPlayRule` — each knowing when it applies and how to score. The if/else
+  that picked the rule is gone.
+- **R4 — Extract point-name lookup (Fatima Akbar):** added `PointNames`;
+  `PointNames.name(points)` is the one place that turns a point count into
+  its word (Love, Fifteen, Thirty, Forty).
+
+Tests: 16 characterization tests at baseline (all passed); 23 tests passing
+at release — the original 16 plus 7 new tests for the new classes.
