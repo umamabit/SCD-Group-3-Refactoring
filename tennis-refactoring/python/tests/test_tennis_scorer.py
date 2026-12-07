@@ -87,3 +87,12 @@ def test_tennis_game_reaches_deuce():
         game.won_point("Serena")
         game.won_point("Venus")
     assert game.score() == "Deuce"
+
+
+def test_tennis_game_score_object_gives_advantage():
+    game = TennisGame("Serena", "Venus")
+    for _ in range(4):
+        game.won_point("Serena")
+    for _ in range(3):
+        game.won_point("Venus")
+    assert game.score() == "Advantage Serena"

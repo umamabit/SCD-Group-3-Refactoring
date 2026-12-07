@@ -74,22 +74,15 @@ def _in_play_score(score: Score) -> str:
 # played point by point. get_score is unchanged and still does the scoring;
 # the class only wraps it, so the 16 characterization tests still pass.
 class TennisGame:
+    # The game now keeps its state in one Score object (Refactoring 2).
     def __init__(self, player1_name: str, player2_name: str):
-        self.player1_name = player1_name
-        self.player2_name = player2_name
-        self.player1_score = 0
-        self.player2_score = 0
+        self._score = Score(0, 0, player1_name, player2_name)
 
     def won_point(self, player_name: str) -> None:
-        if player_name == self.player1_name:
-            self.player1_score += 1
+        if player_name == self._score.player1_name:
+            self._score.player1_points += 1
         else:
-            self.player2_score += 1
+            self._score.player2_points += 1
 
     def score(self) -> str:
-        return get_score(
-            self.player1_score,
-            self.player2_score,
-            self.player1_name,
-            self.player2_name,
-        )
+        return _score(self._score)
