@@ -59,3 +59,25 @@ and the rules use `PointNames` for the point words.
 ![BEFORE and AFTER class diagrams](design-model.png)
 
 *Figure 1 — BEFORE (top) and AFTER (bottom) class diagrams (docs/design-model.png).*
+## 4. Pull requests and Release
+
+All nine Part B / Part C / Part D pull requests were merged, followed by the
+final PR #16 (develop → main) and the v1.0.0 Release.
+
+- Pull requests list (all merged): https://github.com/umamabit/SCD-Group-3-Refactoring/pulls?q=is%3Apr+is%3Aclosed
+- PR #13, the scoring-rules focus (merged): https://github.com/umamabit/SCD-Group-3-Refactoring/pull/13
+- Release v1.0.0 (Latest): https://github.com/umamabit/SCD-Group-3-Refactoring/releases/tag/v1.0.0
+
+Screenshots of the pull-requests list, of PR #13 and of the Release page are
+included in the submitted report document (SCD-Group-3-Refactoring-Report.docx).
+
+## 5. Group reflection
+
+Working branch by branch taught us more than the refactoring itself: each
+change stayed small, the 16 tests caught any behaviour change at once, and the
+review rule on main forced a second pair of eyes on the release. The hardest
+part was not the code — the reference scorer was already clean — but proving,
+with tests and pull requests, that every step kept the behaviour exactly the
+same. Splitting the work so that each refactoring had its own branch and its
+own review made that proof easy to check, and the group finished with a
+releasable v1.0.0 that every member can point to.
