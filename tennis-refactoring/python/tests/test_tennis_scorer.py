@@ -63,3 +63,67 @@ def test_player_names_are_passed_through_verbatim_into_advantage():
 
 def test_player_names_are_passed_through_verbatim_into_win():
     assert get_score(5, 3, "Serena", "Venus") == "Win for Serena"
+
+
+# Refactoring 1 — tests for the new TennisGame class (Member 5, Aqsa Asif).
+# The 16 tests above still call get_score directly and are unchanged.
+from tennis_refactoring.tennis_scorer import TennisGame
+
+
+def test_tennis_game_starts_at_love_all():
+    game = TennisGame("Serena", "Venus")
+    assert game.score() == "Love-All"
+
+
+def test_tennis_game_after_one_point():
+    game = TennisGame("Serena", "Venus")
+    game.won_point("Serena")
+    assert game.score() == "Fifteen-Love"
+
+
+def test_tennis_game_reaches_deuce():
+    game = TennisGame("Serena", "Venus")
+    for _ in range(3):
+        game.won_point("Serena")
+        game.won_point("Venus")
+    assert game.score() == "Deuce"
+
+
+def test_tennis_game_score_object_gives_advantage():
+    game = TennisGame("Serena", "Venus")
+    for _ in range(4):
+        game.won_point("Serena")
+    for _ in range(3):
+        game.won_point("Venus")
+    assert game.score() == "Advantage Serena"
+
+
+# Refactoring 3 — tests for the scoring-rule classes (Member 6, Fatima Akbar).
+from tennis_refactoring.tennis_scorer import (
+    EndgameRule,
+    EqualScoreRule,
+    InPlayRule,
+    Score,
+)
+
+
+def test_equal_score_rule_applies_only_to_equal_points():
+    assert EqualScoreRule().applies_to(Score(3, 3, "Serena", "Venus")) is True
+    assert EqualScoreRule().applies_to(Score(3, 2, "Serena", "Venus")) is False
+
+
+def test_endgame_rule_scores_advantage_and_win():
+    assert EndgameRule().score(Score(4, 3, "Serena", "Venus")) == "Advantage Serena"
+    assert EndgameRule().score(Score(3, 5, "Serena", "Venus")) == "Win for Venus"
+    assert InPlayRule().score(Score(2, 1, "Serena", "Venus")) == "Thirty-Fifteen"
+
+
+# Refactoring 4 — test for the PointNames helper (Member 6, Fatima Akbar).
+from tennis_refactoring.tennis_scorer import PointNames
+
+
+def test_point_names_gives_the_right_word_for_each_count():
+    assert PointNames.name(0) == "Love"
+    assert PointNames.name(1) == "Fifteen"
+    assert PointNames.name(2) == "Thirty"
+    assert PointNames.name(3) == "Forty"
