@@ -63,3 +63,27 @@ def test_player_names_are_passed_through_verbatim_into_advantage():
 
 def test_player_names_are_passed_through_verbatim_into_win():
     assert get_score(5, 3, "Serena", "Venus") == "Win for Serena"
+
+
+# Refactoring 1 — tests for the new TennisGame class (Member 5, Aqsa Asif).
+# The 16 tests above still call get_score directly and are unchanged.
+from tennis_refactoring.tennis_scorer import TennisGame
+
+
+def test_tennis_game_starts_at_love_all():
+    game = TennisGame("Serena", "Venus")
+    assert game.score() == "Love-All"
+
+
+def test_tennis_game_after_one_point():
+    game = TennisGame("Serena", "Venus")
+    game.won_point("Serena")
+    assert game.score() == "Fifteen-Love"
+
+
+def test_tennis_game_reaches_deuce():
+    game = TennisGame("Serena", "Venus")
+    for _ in range(3):
+        game.won_point("Serena")
+        game.won_point("Venus")
+    assert game.score() == "Deuce"
