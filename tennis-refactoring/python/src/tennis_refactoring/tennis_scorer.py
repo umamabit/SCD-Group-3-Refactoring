@@ -47,3 +47,30 @@ def _endgame_score(p1_score: int, p2_score: int, p1_name: str, p2_name: str) -> 
 
 def _in_play_score(p1_score: int, p2_score: int) -> str:
     return f"{_point_name(p1_score)}-{_point_name(p2_score)}"
+
+
+# Refactoring 1 — Extract Class (Member 5, Aqsa Asif).
+# The score used to live only in the free function get_score above.
+# TennisGame now owns the two players' points and names, so a game can be
+# played point by point. get_score is unchanged and still does the scoring;
+# the class only wraps it, so the 16 characterization tests still pass.
+class TennisGame:
+    def __init__(self, player1_name: str, player2_name: str):
+        self.player1_name = player1_name
+        self.player2_name = player2_name
+        self.player1_score = 0
+        self.player2_score = 0
+
+    def won_point(self, player_name: str) -> None:
+        if player_name == self.player1_name:
+            self.player1_score += 1
+        else:
+            self.player2_score += 1
+
+    def score(self) -> str:
+        return get_score(
+            self.player1_score,
+            self.player2_score,
+            self.player1_name,
+            self.player2_name,
+        )
