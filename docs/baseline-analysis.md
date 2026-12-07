@@ -82,3 +82,13 @@
   (`_equal_score`, `_endgame_score`, `_in_play_score`).
 - AFTER: `TennisGame` class + a `Score` value object + three scoring-rule
   classes (EqualScoreRule, EndgameRule, InPlayRule) + one PointNames helper.
+
+## Verification (7 Dec 2026)
+
+Checked against the fork before committing:
+- File `tennis-refactoring/python/src/tennis_refactoring/tennis_scorer.py` exists
+  on the fork and `get_score` has the 4 parameters above.
+- Test file `tennis-refactoring/python/tests/test_tennis_scorer.py` contains
+  16 test functions, one for each scenario in `tennis-refactoring/SCENARIOS.md`.
+- The 16 tests are the safety net for every refactoring that follows; they must
+  pass before and after each one (test run is Member 4's work).
