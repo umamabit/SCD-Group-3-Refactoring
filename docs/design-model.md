@@ -1,6 +1,8 @@
 # UML design model — notes (Member 3, Anza Amjad)
 
-Diagram: `docs/design-model.png` (BEFORE on top, AFTER below).
+Diagram: `docs/design-model.png` (BEFORE on top, AFTER below), drawn with
+PlantUML. Corrected 2026-12-09 to match the final code exactly (field
+names, `applies_to`, return types).
 
 ## BEFORE — what the code looks like now
 
@@ -13,10 +15,11 @@ Diagram: `docs/design-model.png` (BEFORE on top, AFTER below).
 ## AFTER — the design the refactorings build
 
 - `TennisGame` holds a `Score` and picks one scoring rule. It has
-  `won_point(player)` and `score() -> str`.
+  `won_point(player_name)` and `score() -> str`.
 - `Score` holds both players' points and names (Refactoring 2).
 - `ScoringRule` is the abstract rule. `EqualScoreRule`, `EndgameRule` and
-  `InPlayRule` each implement `score(s: Score) -> str | None` (Refactoring 3).
+  `InPlayRule` each implement `applies_to(score: Score) -> bool` and
+  `score(score: Score) -> str` (Refactoring 3).
 - `PointNames.name(points)` turns a point count into its word
   (Love, Fifteen, Thirty, Forty) in one place (Refactoring 4).
 
